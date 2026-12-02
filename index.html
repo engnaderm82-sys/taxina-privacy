@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية - TaxiNa</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;line-height:1.8;color:#222;background:#fff}pre{white-space:pre-wrap;font-family:inherit}</style>
+</head>
+<body>
+<pre># سياسة الخصوصية — TaxiNa (تاكسينا)
+
+**آخر تحديث:** 1 ديسمبر 2026  
+**التطبيق:** TaxiNa (تاكسينا) — تطبيق توصيل (راكب/كابتن)  
+**المنصة:** Android  
+**البريد (privacy/support):** support@taxina.app (placeholder — يُحدّث)
+
+---
+
+## 1) مقدمة
+TaxiNa (&quot;نحن&quot;، &quot;التطبيق&quot;) يحترم خصوصيتك. هذه السياسة تشرح what data we collect, how we use it, and your rights. باستخدامك للتطبيق، you agree to هذه السياسة.
+
+## 2) البيانات التي نجمعها
+
+### أ) بيانات الحساب (الراكب/الكابتن)
+- **رقم الهاتف** (للتسجيل والمصادقة via OTP).
+- **الاسم**، **البريد (إن وُجد)**، **صورة الملف الشخصي** (اختياري).
+- **الدور** (راكب/كابتن) و **اللغة** (عربي/إنجليزي).
+
+### ب) الموقع
+- **الموقع الحالي (GPS)** — لتحديد نقطة الانطلاق، حساب الأجرة، إظهار الخريطة، and matching with drivers.
+- **عناوين محفوظة** (البيت، العمل، إلخ) — اختياري، يُحفظ محلياً + في Firestore.
+- **سجل الرحلات** (نقطة الانطلاق، الوجهة، المسار، الوقت، الأجرة).
+
+### ج) بيانات الكابتن (إضافية)
+- **مستندات** (الرخصة، شهادة الحالة الجنائية، تحليل المخدرات، تقرير فحص السيارة، رخصة السيارة، لوحة السيارة).
+- **معلومات المركبة** (الموديل، السنة، اللوحة).
+- **الاشتراك** (تاريخ الانتهاء، العمولة).
+- **التقييم** (متوسط + عدد التقييمات).
+
+### د) بيانات تقنية
+- **FCM token** (للإشعارات push).
+- **نوع الجهاز، إصدار Android، version code** (للتشخيص).
+- **FCM tokens** محفوظة في `users/{uid}.fcmTokens` (حد 5 أجهزة).
+
+### هـ) بيانات الدردشة
+- **رسائل الدردشة** (rides/{rideId}/messages) — بين الراكب والكابتن during ride.
+
+### و) بيانات الطلب (Demand)
+- **عداد الطلب** (pricingSignals/current) — aggregated، no personal data.
+
+## 3) كيف نستخدم البيانات
+- **توفير الخدمة:** إنشاء/مطابقة رحلات، حساب الأجرة، navigations.
+- **المصادقة:** Phone Auth (Firebase).
+- **الإشعارات:** FCM (ride status، عروض، رسائل).
+- **السلامة:** SOS، مشاركة الرحلة، أرقام الطوارئ.
+- **تحسين الخدمة:** تحليلات aggregated (demand، pricing).
+- **الامتثال:** متطلبات Play Store / Firebase.
+
+## 4) مشاركة البيانات
+- **بين الراكب والكابتن:** during ride (الاسم، الموقع، رقم الهاتف for contact، دردشة).
+- **لوحة الإدارة:** admin@taxina.app (review driver applications، subscriptions).
+- **Firebase (Google):** Firestore، Authentication، Cloud Messaging، Storage (if used).
+- **طرف ثالث (خرائط):** Google Maps/Places، Mapbox (for map tiles/routing) — they may collect anonymized usage.
+- **لا نبيع** بياناتك لأطراف ثالثة.
+
+## 5) التخزين والأمان
+- **Firestore** (me-central2) — encrypted at rest.
+- **FCM tokens** — محفوظة securely.
+- **مستندات الكابتن** — محفوظة as base64 in Firestore (أو Storage if configured).
+- **الجلسة** — محفوظة محلياً (SharedPreferences) + Firestore.
+
+## 6) الاحتفاظ بالبيانات
+- **الحساب:** until deleted by user or admin.
+- **سجل الرحلات:** retained for service history / dispute resolution.
+- **المستندات:** retained while driver is active.
+- **FCM tokens:** removed on logout/uninstall.
+
+## 7) حقوقك
+- **الوصول:** request a copy of your data.
+- **التصحيح:** update profile info in app.
+- **الحذف:** request account deletion (admin process).
+- **إلغاء الإشعارات:** disable in device settings.
+- **إلغاء الاشتراك (الكابتن):** via subscription screen.
+
+## 8) أمان الأطفال
+- التطبيق not intended for children under 18. We do not knowingly collect data from minors.
+
+## 9) تغييرات السياسة
+- We may update this policy. Changes posted here with updated date. Continued use = acceptance.
+
+## 10) الاتصال
+- **البريد:** support@taxina.app (placeholder — يُحدّث)
+- **الهاتف:** (placeholder — يُحدّث)
+- **اللوحة:** http://localhost:8765/ (admin only)
+
+---
+
+## Play Store requirements
+- **Privacy Policy URL** must be hosted publicly (Firebase Hosting / GitHub Pages / etc.).
+- **Data Safety** declaration: declare collection of phone, location, ride history, FCM token, driver documents.
+- **App signing:** release keystore (done).
+- **Target SDK:** 36 (done).
+
+---
+
+*أعدّ: OpenCode — 1 ديسمبر 2026*
+</pre>
+</body>
+</html>
